@@ -1,0 +1,32 @@
+# Entorno y componentes descargados (modelos, llama.cpp, Vosk, logs)
+.venv/
+runtime/
+
+# Claves y variables de entorno
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+secrets*
+credentials*
+
+# Cachés de Python
+__pycache__/
+*.py[cod]
+
+# Audio temporal
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.m4a
+
+# Configuración, claves locales y resultados que escribe Helio
+data/
+fase5/resultados/
+fase5/conocimiento/fuentes/
+
+# Accesos directos y registros
+*.lnk
+*.log

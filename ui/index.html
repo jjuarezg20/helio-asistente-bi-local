@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Helio · Asistente de BI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="idle">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <img id="brand-logo" src="assets/helio_logo.svg" alt="Helio">
+      <button class="icon-button menu-button" id="menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="options-menu" aria-label="Opciones"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+    </header>
+    <main class="stage" id="stage">
+      <section class="universe" aria-label="Asistente de voz">
+        <div class="core-stage">
+          <canvas id="universe" aria-hidden="true"></canvas>
+          <span id="core-state" class="sr-only" role="status" aria-live="polite" aria-atomic="true">EN REPOSO</span>
+        </div>
+        <div class="assistant-copy" data-view="greeting">
+          <h1 id="status-title">A su disposición, Equipo de BI.</h1>
+          <div id="subtitles" class="subtitles" aria-live="polite" aria-hidden="true" inert>
+            <p id="subtitle-user" class="subtitle-user"></p>
+            <p id="subtitle-reply" class="subtitle-reply"></p>
+            <button id="subtitle-more" class="link-button" type="button" aria-controls="text-panel" hidden>Ver completo</button>
+          </div>
+          <p id="status-detail" role="alert" hidden></p>
+        </div>
+        <div class="voice-actions">
+          <button class="voice-button" id="listen-button" type="button" aria-pressed="false" aria-label="Escuchar" title="Escuchar" disabled><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+          <button class="interrupt-button" id="interrupt-button" type="button" aria-label="Interrumpir" title="Interrumpir · Esc"><svg aria-hidden="true"><use href="#i-stop"/></svg></button>
+        </div>
+      </section>
+      <div class="input-area">
+        <form id="composer" class="composer">
+          <label class="sr-only" for="message-input">Escriban un mensaje</label>
+          <textarea id="message-input" rows="1" placeholder="Escriban un mensaje…" maxlength="20000"></textarea>
+          <button class="send-button" id="send-button" title="Enviar · Enter" aria-label="Enviar mensaje" disabled><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+        <label class="voice-toggle"><input type="checkbox" id="speech-toggle" checked><span class="switch" aria-hidden="true"></span><span id="speech-label">Voz activada</span></label>
+      </div>
+    </main>
+    <footer class="session-info">
+      <span id="hud-mode"></span>
+      <div class="footer-end">
+        <span id="tech-status"></span>
+        <button class="icon-button" id="power-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="power-menu" aria-label="Energía: pausar, reiniciar o apagar"><svg aria-hidden="true"><use href="#i-power"/></svg></button>
+      </div>
+    </footer>
+  </div>
+  <div id="options-menu" class="options-menu surface" role="menu" aria-label="Opciones" hidden>
+    <button type="button" role="menuitem" id="history-button" aria-controls="history-panel" aria-expanded="false"><svg aria-hidden="true"><use href="#i-history"/></svg><span>Historial</span></button>
+    <button type="button" role="menuitem" id="audio-button"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span>Audio</span></button>
+    <button type="button" role="menuitem" id="files-button"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Mis archivos</span></button>
+  </div>
+  <div id="power-menu" class="power-menu surface" role="menu" aria-label="Energía" hidden>
+    <button type="button" role="menuitem" data-power="suspend"><svg aria-hidden="true"><use href="#i-pause"/></svg><span><strong id="suspend-label">Pausar</strong><small id="suspend-hint">Libera memoria. La conversación se conserva.</small></span></button>
+    <button type="button" role="menuitem" data-power="restart"><svg aria-hidden="true"><use href="#i-restart"/></svg><span><strong>Reiniciar</strong><small>Cierra y vuelve a abrir Helio con el Historial.</small></span></button>
+    <button type="button" role="menuitem" data-power="shutdown"><svg aria-hidden="true"><use href="#i-power"/></svg><span><strong>Apagar</strong><small>Cierra Helio.</small></span></button>
+  </div>
+  <div id="panel-scrim" class="panel-scrim" hidden></div>
+  <aside id="history-panel" class="side-panel surface" aria-label="Historial de la sesión" inert>
+    <div class="side-heading"><h2>Historial</h2><button class="icon-button" type="button" data-panel-close aria-label="Cerrar historial"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="side-body" id="history-body">
+      <div id="history-list"></div>
+      <div id="history-empty">
+        <p>Aún no hay mensajes en esta sesión.</p>
+        <div class="suggestions">
+          <button type="button" data-prompt="¿Qué detecta la regla D9?">¿Qué detecta la regla D9?</button>
+          <button type="button" data-prompt="Modo debate">Modo debate</button>
+          <button type="button" data-prompt="Modo creación">Modo creación</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <aside id="text-panel" class="side-panel side-panel-wide surface" aria-labelledby="text-title" inert>
+    <div class="side-heading">
+      <div class="side-title"><h2 id="text-title">Texto completo</h2><small id="text-meta"></small></div>
+      <button class="icon-button" type="button" data-panel-close aria-label="Cerrar texto completo"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="side-actions">
+      <button class="button mini" id="copy-button" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
+      <button class="button mini" id="save-button" type="button"><svg aria-hidden="true"><use href="#i-save"/></svg>Guardar en Mis archivos</button>
+    </div>
+    <div class="side-body"><div id="artifact" class="markdown"></div></div>
+  </aside>
+  <dialog id="audio-dialog" class="surface">
+    <form id="audio-form">
+      <div class="dialog-heading"><h2>Audio y escucha</h2><button class="icon-button" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="dialog-hint">El micrófono se pausa mientras Helio piensa o responde.</p>
+      <label for="device-select">Micrófono</label><select id="device-select"><option value="">Predeterminado de Windows</option></select>
+      <label for="voice-select">Voz del asistente</label><select id="voice-select"><option value="">Español automático</option></select>
+      <label class="check-row"><input type="checkbox" id="auto-listen">Escuchar automáticamente al abrir</label>
+      <p id="audio-note" class="dialog-hint" role="status"></p>
+      <button class="button primary dialog-save" type="submit">Guardar preferencias</button>
+    </form>
+  </dialog>
+  <dialog id="files-dialog" class="surface">
+    <div class="dialog-heading"><h2>Mis archivos</h2><button class="icon-button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <section class="file-section">
+      <div class="file-section-heading"><h3>Conocimiento</h3><button class="button mini" type="button" data-open-folder="conocimiento"><svg aria-hidden="true"><use href="#i-folder"/></svg>Abrir carpeta</button></div>
+      <p class="dialog-hint">Archivos locales que dan contexto al asistente.</p>
+      <div class="file-list">
+        <div><div>Proyectos<small>Ideas, avances y versiones</small></div><code>proyectos.md</code></div>
+        <div><div>Glosario<small>Términos de trabajo</small></div><code>glosario.md</code></div>
+        <div><div>Decisiones<small>Conclusiones y próximos pasos</small></div><code>decisiones.md</code></div>
+        <div><div>Referencias<small>Información para consultar</small></div><code>referencias.md</code></div>
+      </div>
+    </section>
+    <section class="file-section">
+      <div class="file-section-heading"><h3>Base maestra</h3><button class="button mini" type="button" data-open-folder="master"><svg aria-hidden="true"><use href="#i-folder"/></svg>Abrir carpeta</button></div>
+      <p class="dialog-hint">Base de NetSuite que Helio consulta en solo lectura. Responde únicamente con lo que hay aquí y en Conocimiento.</p>
+      <div class="file-list" id="master-list"></div>
+      <p class="dialog-hint" id="master-empty">Aún no hay base maestra.</p>
+    </section>
+    <section class="file-section">
+      <div class="file-section-heading"><h3>Datos</h3><button class="button mini" type="button" data-open-folder="datos"><svg aria-hidden="true"><use href="#i-folder"/></svg>Abrir carpeta</button></div>
+      <p class="dialog-hint">Excel y CSV con cifras. Helio calcula totales, promedios y conteos exactos sobre estos archivos, sin el modelo.</p>
+      <div class="file-list" id="data-list"></div>
+      <p class="dialog-hint" id="data-empty">Aún no hay archivos de datos.</p>
+    </section>
+    <section class="file-section">
+      <div class="file-section-heading"><h3>Por aprender</h3><button class="button mini" type="button" id="unanswered-open"><svg aria-hidden="true"><use href="#i-folder"/></svg>Abrir lista</button></div>
+      <p class="dialog-hint">Preguntas que Helio no pudo responder, las más repetidas primero. Agreguen fichas sobre ellas a la base maestra.</p>
+      <div class="file-list" id="unanswered-list"></div>
+      <p class="dialog-hint" id="unanswered-empty">Todavía no hay preguntas sin respuesta.</p>
+    </section>
+    <section class="file-section">
+      <div class="file-section-heading"><h3>Resultados guardados</h3><button class="button mini" type="button" data-open-folder="resultados"><svg aria-hidden="true"><use href="#i-folder"/></svg>Abrir carpeta</button></div>
+      <p class="dialog-hint">Textos completos guardados desde Helio. No forman parte de la memoria.</p>
+      <div class="file-list" id="results-list"></div>
+      <p class="dialog-hint" id="results-empty">Aún no hay resultados guardados.</p>
+    </section>
+  </dialog>
+  <aside id="debug-panel" class="surface" aria-label="Pruebas visuales" hidden>
+    <div class="debug-heading"><strong>Pruebas visuales</strong><button id="debug-close" class="icon-button" aria-label="Cerrar pruebas"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p>Simulación visual. No activa audio ni guarda datos.</p>
+    <div class="debug-states"><button data-state="idle">Reposo</button><button data-state="listening">Escuchando</button><button data-state="thinking">Pensando</button><button data-state="speaking">Hablando</button><button data-state="error">Error</button></div>
+    <label>Nivel simulado<input id="debug-level" type="range" min="0" max="1" step=".01" value=".55"></label>
+    <div class="debug-states"><button id="debug-short">Intercambio corto</button><button id="debug-long">Intercambio largo</button><button id="debug-history">Historial</button></div>
+    <div class="debug-states"><button id="debug-interrupt">Interrupción</button><button id="debug-live">Volver al estado real</button></div>
+    <p id="render-stats"></p>
+  </aside>
+  <div id="toast" role="status" hidden></div>
+  <svg class="icons" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0014 0v-1M12 19v3M8 22h8"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 2h9v13H3z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8M12 8v4l3 2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.4 6.4a8 8 0 1 0 11.2 0"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5"/></symbol>
+  </svg>
+  <script src="app.js"></script>
+</body>
+</html>

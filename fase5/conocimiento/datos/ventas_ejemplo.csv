@@ -1,0 +1,9 @@
+Fecha,Cliente,Subsidiaria,Moneda,Documento,Monto,Costo
+2026-10-03,Comercial Norte,Ejemplo Centro,USD,FAC-0001,1200.00,780.00
+2026-10-07,Distribuidora Sur,Ejemplo Centro,USD,FAC-0002,850.50,510.25
+2026-10-12,Tienda Las Flores,Ejemplo Norte,USD,FAC-0003,430.00,0
+2026-10-19,Comercial Norte,Ejemplo Centro,USD,FAC-0004,2150.00,1390.00
+2026-11-02,Ferretería Central,Ejemplo Norte,USD,FAC-0005,640.75,402.10
+2026-11-09,Distribuidora Sur,Ejemplo Centro,USD,FAC-0006,975.00,615.00
+2026-11-15,Tienda Las Flores,Ejemplo Norte,USD,FAC-0007,310.20,198.00
+2026-11-23,Comercial Norte,Ejemplo Centro,USD,FAC-0008,1780.40,1120.00
