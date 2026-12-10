@@ -11,6 +11,8 @@ Lo construí para el equipo de BI de una empresa que trabaja con NetSuite. Esta 
 la base de conocimiento y el CSV de `fase5/conocimiento/` son de una distribuidora ficticia («Comercial Ejemplo»)
 y no contienen datos reales.
 
+![Helio respondiendo una pregunta frecuente al instante, sin el modelo](docs/capturas/respuesta.png)
+
 ## Qué hace
 
 - **Responde con la base, no con su memoria.** Lee fichas en Markdown (glosario, KPIs, reglas de detección, consultas,
@@ -21,6 +23,16 @@ y no contienen datos reales.
 - **Aprende del uso.** Lo que no pudo responder queda en «Por aprender»; el **modo cuestionario** le hace al equipo esas
   preguntas y guarda las respuestas para convertirlas en fichas. El equipo también puede marcar «Esto está mal».
 - **Modos de conversación:** debate, abogado del diablo, socrático, decisión y creación de borradores con versiones.
+
+## Capturas
+
+Todas con la base de ejemplo; las respuestas son salidas reales del motor.
+
+| Cálculo exacto sobre un CSV | Historial con fuentes enlazadas |
+|---|---|
+| ![Total por cliente con tabla y cómo se calculó](docs/capturas/calculo.png) | ![Historial con fichas citadas y «Esto está mal»](docs/capturas/historial.png) |
+| **Ficha completa al abrir una fuente** | **Modo cuestionario** |
+| ![Ficha REGLA-D01 en el panel lateral](docs/capturas/ficha.png) | ![Helio pregunta lo que necesita aprender](docs/capturas/cuestionario.png) |
 
 ## Arquitectura
 
