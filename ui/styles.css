@@ -62,7 +62,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .core-stage { position: relative; min-height: 0; }
 .core-stage canvas { width: 100%; height: 100%; display: block; }
 
-/* Saludo y subtítulos comparten un espacio de altura fija: la galaxia no se mueve. */
+/* Saludo y subtítulos comparten un espacio de altura fija: la silueta no se mueve. */
 .assistant-copy { display: grid; grid-template-rows: minmax(0,1fr) auto; justify-items: center; text-align: center; padding: 0 16px; min-height: 0; }
 .assistant-copy > h1, .assistant-copy > .subtitles { grid-area: 1 / 1; align-self: center; transition: opacity 250ms var(--ease), visibility 0s linear 250ms; }
 .assistant-copy[data-view='greeting'] > .subtitles, .assistant-copy[data-view='subtitles'] > h1 { opacity: 0; visibility: hidden; }
